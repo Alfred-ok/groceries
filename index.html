@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshCart — Good Food, Happier You</title>
+  <meta name="description"
+    content="FreshCart: farm-fresh groceries delivered daily. Fruits, vegetables, dairy, bakery, meat and pantry staples at great prices." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- ===== SVG ICON SPRITE ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M17 8C8 10 5.9 16.2 3.8 21.3l1.9.7.9-2.3c.5.2 1 .3 1.4.3C19 20 22 3 22 3c-1 2-8 2.3-13 3.3S2 11.5 2 13.5s1.8 3.8 1.8 3.8C7 8 17 8 17 8Z" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+        d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Zm5.5-2 5 5" />
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8"
+        d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+      <circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+        d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+    </symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+        d="M2.5 3.5h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.5-1.2L21 7.5H6" />
+      <circle cx="9.5" cy="20" r="1.4" fill="currentColor" />
+      <circle cx="17.5" cy="20" r="1.4" fill="currentColor" />
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18" />
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        d="M5 12h14m-5-5 5 5-5 5" />
+    </symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+        d="m9 6 6 6-6 6" />
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 4.4 2.4.2.3.6.3.8 0 .8-1.2 2.2-2.4 4.4-2.4 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21Z" />
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9L12 2.8Z" />
+    </symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"
+        d="M2 6h12v10H2zM14 9h4l3.5 3.5V16H14z" />
+      <circle cx="6" cy="17.5" r="2" fill="#fff" stroke="currentColor" stroke-width="1.7" />
+      <circle cx="17.5" cy="17.5" r="2" fill="#fff" stroke="currentColor" stroke-width="1.7" />
+    </symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"
+        d="M3 12V4h8l10 10-8 8L3 12Z" />
+      <circle cx="7.5" cy="8.5" r="1.5" fill="currentColor" />
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"
+        d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z" />
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+        d="m8.5 12 2.5 2.5 4.5-5" />
+    </symbol>
+    <symbol id="i-card" viewBox="0 0 24 24">
+      <rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+      <path stroke="currentColor" stroke-width="1.8" d="M2.5 9.5h19M6 15h4" />
+    </symbol>
+    <symbol id="i-return" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+        d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4" />
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect x="2.5" y="5" width="19" height="14" rx="2" fill="currentColor" />
+      <path fill="none" style="stroke:var(--mail-line,#fff)" stroke-width="1.6" stroke-linejoin="round"
+        d="m3 6.5 9 6.5 9-6.5" />
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="m6 6 12 12M18 6 6 18" />
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14" />
+    </symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M5 12h14" />
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+        d="M4 7h16M9 7V4.5h6V7m-8.5 0 1 13h9l1-13" />
+    </symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" fill="currentColor" />
+      <path stroke="#fff" stroke-width="2" stroke-linecap="round" d="m8 16 8-8" />
+      <circle cx="8.5" cy="8.5" r="1.4" fill="#fff" />
+      <circle cx="15.5" cy="15.5" r="1.4" fill="#fff" />
+    </symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 12 2Z" />
+    </symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2" />
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+      <circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" />
+    </symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z" />
+    </symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M16.6 3c.4 2.3 1.9 3.8 4.1 4v3.1a7.4 7.4 0 0 1-4-1.3v6.4a6 6 0 1 1-6-6h.6v3.2a2.9 2.9 0 1 0 2.2 2.8V3h3.1Z" />
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path fill="#34a853" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Z" />
+      <path fill="#fbbc04" d="m16.7 8.7-3.3 3.3 3.3 3.3 3.8-2.2c.8-.5.8-1.7 0-2.2l-3.8-2.2Z" />
+      <path fill="#ea4335" d="M3.6 21.7 13.4 12l3.3 3.3L5 22c-.5.2-1 .1-1.4-.3Z" />
+      <path fill="#4285f4" d="M3.6 2.3c.4-.4.9-.5 1.4-.3l11.7 6.7-3.3 3.3-9.8-9.7Z" />
+    </symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7a4.6 4.6 0 0 0-3.6-2c-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.2-.9a4.8 4.8 0 0 0-4.1 2.5c-1.8 3-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.3 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-4.2ZM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 0 2.1-.6 2.8-1.3Z" />
+    </symbol>
+  </svg>
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <p class="topbar__promo">
+        <svg class="ic">
+          <use href="#i-leaf" />
+        </svg>
+        <strong>Fresh Food. Brighter Days!</strong>
+        <span class="hide-sm">Free delivery on orders over Rs. 2,000</span>
+      </p>
+      <nav class="topbar__links" aria-label="Utility">
+        <a href="#" data-toast="Order tracking is coming soon">Track Order</a>
+        <a href="#faq">Help</a>
+        <select aria-label="Currency" class="topbar__select">
+          <option>PKR</option>
+          <option>USD</option>
+          <option>AED</option>
+        </select>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <button class="icon-btn header__burger" id="openMenu" aria-label="Open menu"><svg>
+          <use href="#i-menu" />
+        </svg></button>
+
+      <a href="#" class="logo" aria-label="FreshCart home">
+        <span class="logo__mark"><svg>
+            <use href="#i-leaf" />
+          </svg></span>
+        <span class="logo__text"><b>Fresh<em>Cart</em></b><small>Good Food Happier You</small></span>
+      </a>
+
+      <form class="search" id="searchForm" role="search" autocomplete="off">
+        <input type="search" id="searchInput" placeholder="Search for fruits, vegetables, milk, snacks..."
+          aria-label="Search products" />
+        <button type="submit" aria-label="Search"><svg>
+            <use href="#i-search" />
+          </svg></button>
+        <div class="search__results" id="searchResults" hidden></div>
+      </form>
+
+      <div class="header__actions">
+        <label class="hdr-item hide-md">
+          <svg class="hdr-item__ic">
+            <use href="#i-pin" />
+          </svg>
+          <span><small>Location</small>
+            <select id="citySelect" aria-label="Delivery city">
+              <option>Karachi</option>
+              <option>Lahore</option>
+              <option>Islamabad</option>
+              <option>Rawalpindi</option>
+              <option>Faisalabad</option>
+              <option>Multan</option>
+            </select>
+          </span>
+        </label>
+        <a href="#" class="hdr-item hide-sm" data-toast="Sign in is coming soon">
+          <svg class="hdr-item__ic">
+            <use href="#i-user" />
+          </svg>
+          <span><small>Account</small><b>Sign In</b></span>
+        </a>
+        <button class="hdr-item cart-btn" id="openCart" aria-label="Open cart">
+          <span class="cart-btn__ic"><svg class="hdr-item__ic">
+              <use href="#i-cart" />
+            </svg><i class="badge" id="cartCount">0</i></span>
+          <span class="hide-sm"><b>Cart</b><small id="cartTotalMini">Rs. 0</small></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category nav -->
+    <nav class="catnav" aria-label="Categories">
+      <div class="container catnav__inner">
+        <div class="allcats">
+          <button class="allcats__btn" id="allCatsBtn" aria-expanded="false"><svg class="ic">
+              <use href="#i-menu" />
+            </svg> All Categories</button>
+          <div class="allcats__menu" id="allCatsMenu"></div>
+        </div>
+        <ul class="catnav__list" id="catnavList"></ul>
+        <a href="#deals" class="catnav__offers"><svg class="ic">
+            <use href="#i-percent" />
+          </svg> Offers</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile drawer -->
+  <aside class="drawer drawer--left" id="menuDrawer" aria-label="Menu" aria-hidden="true">
+    <div class="drawer__head">
+      <a href="#" class="logo logo--sm"><span class="logo__mark"><svg>
+            <use href="#i-leaf" />
+          </svg></span><span class="logo__text"><b>Fresh<em>Cart</em></b></span></a>
+      <button class="icon-btn" data-close aria-label="Close menu"><svg>
+          <use href="#i-close" />
+        </svg></button>
+    </div>
+    <div class="drawer__body">
+      <ul class="mnav" id="mobileNav"></ul>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ===== HERO SLIDER ===== -->
+    <section class="hero" aria-roledescription="carousel" aria-label="Featured">
+      <div class="hero__track" id="heroTrack">
+        <!-- Slide 1 -->
+        <article class="slide slide--photo is-active">
+          <div class="container slide__inner">
+            <div class="slide__copy">
+              <span class="eyebrow"><svg class="ic">
+                  <use href="#i-leaf" />
+                </svg> Farm to doorstep in 60 minutes</span>
+              <h1>Freshness<br />Delivered Daily</h1>
+              <p>Farm-fresh groceries for a healthier, happier you.</p>
+              <a href="#explore" class="btn btn--primary">Shop Fresh Now <svg class="ic">
+                  <use href="#i-arrow" />
+                </svg></a>
+              <ul class="perks">
+                <li><span><svg>
+                      <use href="#i-shield" />
+                    </svg></span>Fresh Quality</li>
+                <li><span><svg>
+                      <use href="#i-tag" />
+                    </svg></span>Great Prices</li>
+                <li><span><svg>
+                      <use href="#i-truck" />
+                    </svg></span>Fast Delivery</li>
+              </ul>
+            </div>
+            <div class="slide__deco">
+              <div class="seal"><svg>
+                  <use href="#i-leaf" />
+                </svg><b>Fresh Food</b><small>Brighter Days</small></div>
+              <p class="script">Good Food<br />Brighter Days <span>♥</span></p>
+            </div>
+          </div>
+        </article>
+        <!-- Slide 2 -->
+        <article class="slide slide--cream">
+          <div class="container slide__inner">
+            <div class="slide__copy">
+              <span class="eyebrow eyebrow--orange">Breakfast Club · Save 20%</span>
+              <h2 class="h1">Morning Goodness,<br />Straight to You</h2>
+              <p>Fresh milk, farm eggs and warm whole-wheat bread — delivered before your first cup of chai.</p>
+              <a href="#explore" class="btn btn--orange" data-filter="dairy">Shop Breakfast <svg class="ic">
+                  <use href="#i-arrow" />
+                </svg></a>
+            </div>
+            <div class="slide__collage">
+              <img src="asset/img/milk.jpg" alt="Fresh milk bottle" class="c1" />
+              <img src="asset/img/bread.jpg" alt="Whole wheat bread" class="c2" />
+              <img src="asset/img/eggs.jpg" alt="Farm fresh eggs" class="c3" />
+              <div class="burst"><small>From</small><b>Rs. 120</b></div>
+            </div>
+          </div>
+        </article>
+        <!-- Slide 3 -->
+        <article class="slide slide--mint">
+          <div class="container slide__inner">
+            <div class="slide__copy">
+              <span class="eyebrow">Pantry Week · Bulk savings</span>
+              <h2 class="h1">Stock Up the<br />Smart Way</h2>
+              <p>Premium basmati, cold-pressed olive oil and wholesome mixed nuts at their lowest prices of the season.
+              </p>
+              <a href="#explore" class="btn btn--primary" data-filter="pantry">Shop Pantry <svg class="ic">
+                  <use href="#i-arrow" />
+                </svg></a>
+            </div>
+            <div class="slide__collage">
+              <img src="asset/img/rice.jpg" alt="Basmati rice bag" class="c1" />
+              <img src="asset/img/olive-oil.jpg" alt="Olive oil bottle" class="c2" />
+              <img src="asset/img/nuts.jpg" alt="Mixed nuts" class="c3" />
+              <div class="burst burst--green"><small>Up to</small><b>35% off</b></div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <button class="hero__arrow hero__arrow--prev" id="heroPrev" aria-label="Previous slide"><svg>
+          <use href="#i-chev" />
+        </svg></button>
+      <button class="hero__arrow hero__arrow--next" id="heroNext" aria-label="Next slide"><svg>
+          <use href="#i-chev" />
+        </svg></button>
+      <div class="hero__dots" id="heroDots"></div>
+    </section>
+
+    <!-- ===== SHOP BY CATEGORY ===== -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Shop by Category</h2>
+          <a href="#explore" class="link-more" data-filter="all">View All <svg class="ic">
+              <use href="#i-arrow" />
+            </svg></a>
+        </div>
+        <div class="cats" id="catGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== PROMO ROW ===== -->
+    <section class="container promo-row">
+      <a href="#explore" class="banner banner--wide" data-filter="vegetables"><img src="asset/img/banner-seasonal.jpg"
+          alt="Season's Best — Fresh & Healthy, farm to your home. Up to 30% off. Shop Seasonal" /></a>
+      <a href="#explore" class="banner banner--side" data-filter="fruits"><img src="asset/img/banner-healthy.jpg"
+          alt="Healthy Choices, Happier Families" /></a>
+    </section>
+
+    <!-- ===== DAILY DEALS ===== -->
+    <section class="section" id="deals">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-head__l">
+            <h2>Daily Deals</h2>
+            <span class="timer" aria-live="off">Ends in <b id="tH">00</b>:<b id="tM">00</b>:<b id="tS">00</b></span>
+          </div>
+          <div class="sec-head__r">
+            <button class="scroll-btn" data-scroll="dealsRow" data-dir="-1" aria-label="Scroll left"><svg
+                style="transform:rotate(180deg)">
+                <use href="#i-chev" />
+              </svg></button>
+            <button class="scroll-btn" data-scroll="dealsRow" data-dir="1" aria-label="Scroll right"><svg>
+                <use href="#i-chev" />
+              </svg></button>
+          </div>
+        </div>
+        <div class="row-scroll" id="dealsRow"></div>
+      </div>
+    </section>
+
+    <!-- ===== TWIN BANNERS ===== -->
+    <section class="container twin">
+      <a href="#explore" class="banner" data-filter="fruits"><img src="asset/img/banner-fruits.jpg"
+          alt="Fresh Fruits for a Brighter You — up to 25% off. Shop Fruits" /></a>
+      <a href="#explore" class="banner" data-filter="vegetables"><img src="asset/img/banner-vegetables.jpg"
+          alt="Premium Vegetables, Naturally Better — up to 30% off. Shop Vegetables" /></a>
+    </section>
+
+    <!-- ===== RECOMMENDED + BEST SELLERS ===== -->
+    <section class="section">
+      <div class="container rec-wrap">
+        <div>
+          <div class="sec-head">
+            <h2>Recommended for You</h2>
+            <a href="#explore" class="link-more" data-filter="all">View All <svg class="ic">
+                <use href="#i-arrow" />
+              </svg></a>
+          </div>
+          <div class="grid grid--rec" id="recGrid"></div>
+        </div>
+        <aside class="best">
+          <div class="sec-head">
+            <h2>Best Sellers</h2>
+            <a href="#explore" class="link-more" data-filter="all">View All <svg class="ic">
+                <use href="#i-arrow" />
+              </svg></a>
+          </div>
+          <ol class="best__list" id="bestList"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== EXPLORE ALL (filterable) ===== -->
+    <section class="section section--tint" id="explore">
+      <div class="container">
+        <div class="sec-head sec-head--stack">
+          <div>
+            <h2>Explore Our Aisles</h2>
+            <p class="muted" id="exploreNote">Every product, hand-picked and quality-checked.</p>
+          </div>
+          <div class="explore-tools">
+            <select id="sortSelect" aria-label="Sort products">
+              <option value="pop">Sort: Popular</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+              <option value="off">Biggest Discount</option>
+            </select>
+          </div>
+        </div>
+        <div class="chips" id="chips" role="tablist"></div>
+        <div class="grid grid--explore" id="exploreGrid"></div>
+        <div class="more-wrap"><button class="btn btn--ghost" id="loadMore" hidden>Load more products</button></div>
+        <p class="empty" id="exploreEmpty" hidden>No products match your search. Try “milk”, “rice” or “fruit”.</p>
+      </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="container features">
+      <div class="feature"><span><svg>
+            <use href="#i-truck" />
+          </svg></span>
+        <div><b>Fast &amp; Reliable Delivery</b><small>At your doorstep in 60 min</small></div>
+      </div>
+      <div class="feature"><span><svg>
+            <use href="#i-leaf" />
+          </svg></span>
+        <div><b>100% Fresh Guarantee</b><small>Farm fresh quality</small></div>
+      </div>
+      <div class="feature"><span><svg>
+            <use href="#i-card" />
+          </svg></span>
+        <div><b>Secure Payments</b><small>Cards, wallets &amp; COD</small></div>
+      </div>
+      <div class="feature"><span><svg>
+            <use href="#i-return" />
+          </svg></span>
+        <div><b>Easy Returns</b><small>Hassle-free, no questions</small></div>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS (extra) ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head sec-head--center">
+          <h2>Fresh in 3 Simple Steps</h2>
+        </div>
+        <ol class="steps">
+          <li><span class="steps__n">1</span><span class="steps__emoji">🛒</span><b>Pick your groceries</b>
+            <p>Browse 500+ fresh products across every aisle.</p>
+          </li>
+          <li><span class="steps__n">2</span><span class="steps__emoji">🧺</span><b>We hand-pack them</b>
+            <p>Quality-checked and packed cold from our local farms.</p>
+          </li>
+          <li><span class="steps__n">3</span><span class="steps__emoji">🚚</span><b>Delivered in 60 min</b>
+            <p>Choose a slot that suits you — express or scheduled.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="section section--tint">
+      <div class="container">
+        <div class="sec-head">
+          <h2>What Our Customers Say</h2>
+          <a href="#" class="link-more" data-toast="More reviews coming soon">View All Reviews <svg class="ic">
+              <use href="#i-arrow" />
+            </svg></a>
+        </div>
+        <div class="reviews">
+          <figure class="review">
+            <span class="avatar" style="--c:#f6a5b5">AK</span>
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars"><svg>
+                  <use href="#i-star" />
+                </svg><svg>
+                  <use href="#i-star" />
+                </svg><svg>
+                  <use href="#i-star" />
+                </svg><svg>
+                  <use href="#i-star" />
+                </svg><svg>
+                  <use href="#i-star" />
+                </svg></div>
+              <blockquote>“Great quality and super fast delivery! FreshCart makes grocery shopping so easy.”
+              </blockquote>
+              <figcaption><b>Ayesha K.</b><small>Karachi</small></figcaption>
+            </div>
+          </figure>
+          <figure class="review">
+            <span class="avatar" style="--c:#8ec5ff">BS</span>
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars"><svg>
+                  <use href="#i-star" />
+                </svg><svg>
+                  <use href="#i-star" />
+                </svg><svg>
+                  <use href="#i-star" />
+                </svg><svg>
+                  <use href="#i-star" />
+                </svg><svg>
+                  <use href="#i-star" />
+                </svg></div>
+              <blockquote>“Fresh fruits and vegetables every time. Highly recommended!”</blockquote>
+              <figcaption><b>Bilal S.</b><small>Lahore</small></figcaption>
+            </div>
+          </figure>
+          <figure class="review">
+            <span class="avatar" style="--c:#ffc98b">SM</span>
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars"><svg>
+                  <use href="#i-star" />
+                </svg><svg>
+                  <use href="#i-star" />
+                </svg><svg>
+                  <use href="#i-star" />
+                </svg><svg>
+                  <use href="#i-star" />
+                </svg><svg>
+                  <use href="#i-star" />
+                </svg></div>
+              <blockquote>“Amazing service and fresh products. My go-to grocery store!”</blockquote>
+              <figcaption><b>Sara M.</b><small>Islamabad</small></figcaption>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ (extra) ===== -->
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div>
+          <h2>Questions? We've got answers.</h2>
+          <p class="muted">Can't find what you're looking for? Our support team is available 8am – 11pm, every day.</p>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>How fast is delivery?</summary>
+            <p>Express orders arrive within 60 minutes in most areas of Karachi, Lahore and Islamabad. You can also
+              schedule a delivery slot up to 7 days ahead.</p>
+          </details>
+          <details>
+            <summary>Is there a minimum order?</summary>
+            <p>The minimum order is Rs. 500. Orders above Rs. 2,000 get free delivery; below that a flat Rs. 150 fee
+              applies.</p>
+          </details>
+          <details>
+            <summary>What if an item isn't fresh?</summary>
+            <p>Tell us within 24 hours and we'll replace it or refund you — no questions asked. That's our 100% Fresh
+              Guarantee.</p>
+          </details>
+          <details>
+            <summary>Which payment methods do you accept?</summary>
+            <p>Debit and credit cards, mobile wallets, bank transfer and cash on delivery.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NEWSLETTER ===== -->
+    <section class="container">
+      <div class="newsletter">
+        <div class="newsletter__l">
+          <span class="newsletter__ic"><svg>
+              <use href="#i-mail" />
+            </svg></span>
+          <div>
+            <h3>Join Our Fresh Community</h3>
+            <p>Get exclusive offers, seasonal deals and healthy living tips.</p>
+          </div>
+        </div>
+        <form class="newsletter__form" id="newsForm" novalidate>
+          <input type="email" id="newsEmail" placeholder="Enter your email address" aria-label="Email address"
+            required />
+          <button class="btn btn--primary" type="submit">Subscribe</button>
+        </form>
+        <svg class="newsletter__leaf">
+          <use href="#i-leaf" />
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#" class="logo logo--light"><span class="logo__mark"><svg>
+              <use href="#i-leaf" />
+            </svg></span><span class="logo__text"><b>Fresh<em>Cart</em></b><small>Good Food Happier
+              You</small></span></a>
+        <p>Fresh groceries. Healthier families.<br />A brighter tomorrow.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><svg>
+              <use href="#i-fb" />
+            </svg></a>
+          <a href="#" aria-label="Instagram"><svg>
+              <use href="#i-ig" />
+            </svg></a>
+          <a href="#" aria-label="YouTube"><svg>
+              <use href="#i-yt" />
+            </svg></a>
+          <a href="#" aria-label="TikTok"><svg>
+              <use href="#i-tt" />
+            </svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#categories">All Categories</a></li>
+          <li><a href="#deals">Offers</a></li>
+          <li><a href="#explore">Best Sellers</a></li>
+          <li><a href="#explore">New Arrivals</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Returns &amp; Refunds</a></li>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Quality Promise</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer__app">
+        <h4>Download Our App</h4>
+        <p>Get the FreshCart app for a better shopping experience.</p>
+        <div class="stores">
+          <a href="#" class="store"><svg>
+              <use href="#i-play" />
+            </svg><span><small>GET IT ON</small>Google Play</span></a>
+          <a href="#" class="store"><svg>
+              <use href="#i-apple" />
+            </svg><span><small>Download on the</small>App Store</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <span>© <span id="year">2026</span> FreshCart. All rights reserved.</span>
+        <nav><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Sitemap</a></nav>
+        <span>Good Food. Happier You. 🌱</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== CART DRAWER ===== -->
+  <aside class="drawer drawer--right" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer__head">
+      <h3>Your Cart <span class="muted" id="cartItemsLabel">(0 items)</span></h3>
+      <button class="icon-btn" data-close aria-label="Close cart"><svg>
+          <use href="#i-close" />
+        </svg></button>
+    </div>
+    <div class="ship-bar">
+      <p id="shipMsg">Add <b>Rs. 2,000</b> more for <b>free delivery</b></p>
+      <div class="ship-bar__track"><span id="shipFill"></span></div>
+    </div>
+    <div class="drawer__body" id="cartBody"></div>
+    <div class="drawer__foot">
+      <div class="sum"><span>Subtotal</span><b id="cartSubtotal">Rs. 0</b></div>
+      <div class="sum sum--sm"><span>Delivery</span><span id="cartDelivery">Rs. 0</span></div>
+      <div class="sum sum--total"><span>Total</span><b id="cartTotal">Rs. 0</b></div>
+      <button class="btn btn--primary btn--block" id="checkoutBtn">Proceed to Checkout <svg class="ic">
+          <use href="#i-arrow" />
+        </svg></button>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <button class="to-top" id="toTop" aria-label="Back to top"><svg style="transform:rotate(-90deg)">
+      <use href="#i-chev" />
+    </svg></button>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
